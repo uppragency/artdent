@@ -52,6 +52,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID || "G-QBR9D8WFZS";
+  const adsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || "AW-18129266457";
   const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 
   const organizationJsonLd = {
@@ -86,7 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
             <script
               dangerouslySetInnerHTML={{
-                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`,
+                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');gtag('config','${adsId}');`,
               }}
             />
           </>

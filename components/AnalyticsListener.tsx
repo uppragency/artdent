@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackAdsConversion, ADS_CONVERSIONS } from "@/lib/analytics";
 
 // Nu urmărim click-urile din panoul intern de administrare — acelea sunt
 // acțiuni ale recepției către pacienți deja programați, nu conversii reale.
@@ -27,8 +27,10 @@ export function AnalyticsListener() {
 
       if (href.startsWith("tel:")) {
         trackEvent("phone_click", { link_url: href, page_location: window.location.pathname });
+        trackAdsConversion(ADS_CONVERSIONS.phone);
       } else if (href.includes("wa.me") || href.includes("api.whatsapp.com")) {
         trackEvent("whatsapp_click", { link_url: href, page_location: window.location.pathname });
+        trackAdsConversion(ADS_CONVERSIONS.whatsapp);
       }
     }
 
